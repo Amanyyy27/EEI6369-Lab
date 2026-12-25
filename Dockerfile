@@ -9,6 +9,7 @@ RUN mvn -B clean package
 FROM eclipse-temurin:21-jre-alpine
 
 WORKDIR /app
+RUN apk upgrade --no-cache
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 COPY --from=build /app/target/demo-0.0.1-SNAPSHOT.jar app.jar
 USER appuser
